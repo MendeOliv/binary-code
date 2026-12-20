@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": "../..",
+    "paths": {
+      "@shared/*": ["packages/shared/src/*"]
+    },
+    "noEmit": true
+  },
+  "include": ["pages/**/*", "components/**/*", "lib/**/*", "../../packages/shared/src/**/*"],
+  "exclude": ["node_modules"]
+}

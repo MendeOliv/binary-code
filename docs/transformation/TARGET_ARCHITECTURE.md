@@ -60,8 +60,8 @@ Objectivo: não repetir identidade, CRM, IA, notificações e pagamentos em cada
 
 | Capacidade | Decisão | Fase |
 |---|---|---|
-| **Identidade** | Supabase Auth (email OTP) restrito a allowlist de emails do staff; sessão em cookie HttpOnly gerida por `apps/console` | 1 |
-| **Papéis** | tabela `staff_users(email, role)` — `owner`, `operator` (2 papéis chegam) | 1 |
+| **Identidade** | ✅ Implementado: palavra-passe única (`CONSOLE_PASSWORD`) + cookie de sessão assinado (HMAC-SHA256, 8 h, HttpOnly/SameSite=Lax/Secure em prod). Supabase Auth (OTP) fica para depois — falta a chave anon e a tabela `staff_users` | 1 |
+| **Papéis** | Adiado: 1 utilizador (fundador). Tabela `staff_users` quando existir Supabase Auth (migração 010) | 1 |
 | **Organizações** | ❌ não criar agora — não há multi-tenant; criar quando houver produto SaaS | 5+ |
 | **CRM** | já existe no backend; expor no console; adicionar "vista de trabalho" (hoje) | 1 |
 | **Projectos e tarefas** | reutilizar `projects/tasks/decisions` (0 linhas) como base do CBOS | 5 |
@@ -93,7 +93,8 @@ Objectivo: não repetir identidade, CRM, IA, notificações e pagamentos em cada
 
 **Regras técnicas:**
 - Chamadas à API **sempre server-side** (Route Handlers / Server Actions) — a `ADMIN_API_KEY` nunca chega ao browser.
-- Auth: Supabase Auth (OTP por email) + allowlist (`staff_users`). Sem allowlist → 403.
+- Auth **implementada**: palavra-passe única (`CONSOLE_PASSWORD`) + cookie de sessão `HttpOnly` assinado (HMAC-SHA256, 8 h) — `apps/console/lib/session.ts`. A `ADMIN_API_KEY` fica só no servidor; o browser nunca a vê.
+- Supabase Auth (OTP) + allowlist `staff_users`: evolução prevista, bloqueada hoje por falta de chave anon e de acesso SQL (B2).
 - Reutiliza `lead-service` através das rotas existentes (`GET/PATCH /api/leads`), sem duplicar lógica.
 - Sem framework de UI novo: Tailwind, mesma identidade (Terminal Noir).
 - Uma página nova, uma rota API existente. Zero alterações no comportamento público.

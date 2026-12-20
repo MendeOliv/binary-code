@@ -65,12 +65,13 @@ tasks:
   - id: T-003
     phase: 1
     priority: P0
-    title: "apps/console — CRM operacional (auth Supabase + allowlist, lista, ficha, estados)"
+    title: "apps/console — CRM operacional (login, lista, ficha, estados, actividades)"
     owner: hermes
-    state: todo
+    state: done
     depends_on: []
     acceptance: "fundador move lead de new -> proposal e regista actividade sem curl"
-    outcome: "operação comercial diária possível"
+    outcome: "implementado na branch docs/transformation-phase-0: login por palavra-passe + cookie assinado; lista com triagem; ficha com PATCH e actividades. Smoke test contra a API de produção (GET/PATCH/actividades, guard 401 sem sessão). Deploy: projecto Vercel separado (root apps/console)"
+    evidence: "apps/console/ (Next.js); typecheck+lint+build exit 0; PATCH verificado em lead de teste e revertido"
     estimate_days: 5
 
   - id: T-004

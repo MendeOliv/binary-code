@@ -144,3 +144,49 @@ Nada foi apagado. Nenhum ficheiro de produção foi alterado. Nenhuma migração
 | canonical | `https://codigobinario.it.ao/servicos/setup-digital` |
 
 **Nota:** nada foi feito deploy. As páginas existem na branch `docs/transformation-phase-0` (commit `1b8e960`); a Vercel só publica depois do merge em `master`.
+
+---
+
+## 9. Sessão 3 — Fase 1 / T-003: console de CRM (`apps/console`)
+
+**Objectivo:** operar o CRM sem `curl` — login, lista priorizada, ficha do lead, mudança de estado, próximo passo, valor e actividades.
+
+**Nova app:** `apps/console` (Next.js 14, sem Tailwind — CSS próprio), adicionada ao workspace pnpm.
+
+| Ficheiro | Papel |
+|---|---|
+| `pages/login.tsx` · `pages/api/login.ts` · `pages/api/logout.ts` | Entrada por palavra-passe; 8 tentativas/10 min por IP; cookie de sessão |
+| `pages/index.tsx` | Painel: contadores (HOT sem contacto, atraso, sem dono, pipeline) + tabela com filtros por estado e triagem |
+| `pages/leads/[id].tsx` | Ficha: dados, formulário PATCH (só campos alterados), registo de actividade, histórico |
+| `pages/api/leads/[id]/index.ts` · `.../activities.ts` | Proxies autenticados → API (`X-Admin-Key`) |
+| `lib/session.ts` | Token HMAC-SHA256 com expiração (8 h), comparação em tempo constante |
+| `lib/guard.ts` · `lib/api.ts` · `lib/triage.ts` | Guarda de sessão (páginas e rotas), cliente da API, triagem de apresentação |
+
+**Modelo de segurança:** a `ADMIN_API_KEY` vive só no servidor; o browser só vê o cookie `HttpOnly`
+de sessão. Todas as regras (validação Zod `.strict()`, transições, auditoria) continuam na API.
+
+**Desvio ao plano:** `TARGET_ARCHITECTURE.md` previa Supabase Auth + allowlist; como não há chave
+anon nem tabela `staff_users` (bloqueio B2 — sem SQL), a entrada é por `CONSOLE_PASSWORD` + cookie
+assinado. Documentado no ficheiro e em `apps/console/README.md`.
+
+**Verificações executadas (contra a API de produção, só leitura + 1 escrita revertida):**
+
+| Verificação | Resultado |
+|---|---|
+| `npx tsc --noEmit` (apps/console) | exit 0 |
+| `npx next lint` | sem avisos nem erros |
+| `npx next build` | exit 0 · 5 rotas dinâmicas + 3 API routes |
+| `GET /` sem sessão | 307 → `/login` |
+| `POST /api/login` com palavra-passe errada | resposta de erro; login certo → `200 {"ok":true}` + cookie `HttpOnly` |
+| `GET /` com sessão | 200 · 22 leads · contadores `hotUntouched 9 · overdue 0 · noOwner 22` |
+| `GET /leads/<id>` com sessão | 200 · histórico e formulário |
+| `POST /api/leads/<id>` sem sessão | **401** |
+| `POST /api/leads/<id>` com campo inválido (`foo`) | **400** `Unrecognized key(s) in object: 'foo'` (validação da API) |
+| `POST /api/leads/<id>/activities` com descrição vazia | **400** `Description is required` |
+| `PATCH` real (lead de teste `ef28517a…`): `assignedTo=console-smoke` → `null` | 200 → 200 · actividade `assignment` registada no histórico |
+
+**Notas de execução:**
+- `pnpm install` recriou `node_modules` (lockfile actualizado com o novo workspace). API: **152/152** com env limpo.
+- Um teste da API falhou durante a sessão por `NODE_ENV=production` exportado no shell (o teste do rate-limit); `unset NODE_ENV` → 152/152. Não é regressão de código.
+- `curl` nativo não lê caminhos MSYS (`/tmp/...`) — usar `cat ficheiro | curl -d @-`.
+- Nada feito deploy: console é um projecto Vercel separado (root `apps/console`) com 4 env vars.
