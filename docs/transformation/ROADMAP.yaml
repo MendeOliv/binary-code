@@ -1,0 +1,419 @@
+# Roadmap executável — Código Binário
+# Fonte: docs/transformation/IMPLEMENTATION_ROADMAP.md
+# Estado possíveis: done | in_progress | blocked | todo | wont_do
+# Dono: founder | hermes | cbos | unassigned
+version: 1
+generated: 2026-12-20
+currency: AOA
+fx_usd_aoa: 913
+
+tasks:
+  - id: T-000
+    phase: 0
+    priority: P0
+    title: "Auditoria integral (código, dados, infra, marketing) + documentos"
+    owner: hermes
+    state: done
+    depends_on: []
+    acceptance: "13 documentos em docs/transformation com evidência verificável"
+    outcome: "docs/transformation/* publicados na branch docs/transformation-phase-0"
+    evidence: "docs/transformation/TRANSFORMATION_AUDIT.md"
+
+  - id: T-000b
+    phase: 0
+    priority: P0
+    title: "Recuperar Postiz e limpar fila antiga"
+    owner: hermes
+    state: done
+    depends_on: []
+    acceptance: "watchdog ok=true, 4 pollers activos, 0 posts vencidos, 36 duplicados em DRAFT"
+    outcome: "Postiz online (auth 200 nos 3 canais); 4 posts LinkedIn publicados em atraso às 16:54-16:55"
+    evidence: "postiz_watchdog.py -> ok: true; Post: QUEUE 10, PUBLISHED 26, ERROR 32, DRAFT 39"
+    notes: "4 posts saíram automaticamente ao retomar a fila: revisar no LinkedIn"
+
+  - id: T-000c
+    phase: 0
+    priority: P0
+    title: "Script de triagem de leads (lista de chamadas priorizada)"
+    owner: hermes
+    state: done
+    depends_on: []
+    acceptance: "crm-report gera tabela dos 22 leads com dias em atraso, bucket e próximo passo; testes passam"
+    outcome: "apps/api/src/services/crm-triage.ts + scripts/crm-report.ts + tests/crm-triage.test.ts"
+    evidence: "ver EXECUTION_LOG.md secção 4"
+
+  - id: T-001
+    phase: 1
+    priority: P0
+    title: "Confirmar 'Guilherme — Hexágono Limpezas' (único possível lead real) e marcar os 21 registos de teste"
+    owner: founder
+    state: todo
+    depends_on: [T-000c]
+    acceptance: "lead classificado real/teste; 21 registos de teste identificados (sem apagar)"
+    outcome: "base higienizada; sabe-se quantos leads externos existem (hoje: 0 confirmados)"
+
+  - id: T-002
+    phase: 1
+    priority: P0
+    title: "Lista de 30 empresas-alvo + 15 contactos directos com oferta de diagnóstico gratuito"
+    owner: founder
+    state: todo
+    depends_on: [T-005]
+    acceptance: "15 contactos feitos; >=2 respostas; 1º lead externo criado"
+    outcome: "funil começa a receber leads reais (hoje: 0 externos)"
+
+  - id: T-003
+    phase: 1
+    priority: P0
+    title: "apps/console — CRM operacional (login, lista, ficha, estados, actividades)"
+    owner: hermes
+    state: done
+    depends_on: []
+    acceptance: "fundador move lead de new -> proposal e regista actividade sem curl"
+    outcome: "implementado na branch docs/transformation-phase-0: login por palavra-passe + cookie assinado; lista com triagem; ficha com PATCH e actividades. Smoke test contra a API de produção (GET/PATCH/actividades, guard 401 sem sessão). Deploy: projecto Vercel separado (root apps/console)"
+    evidence: "apps/console/ (Next.js); typecheck+lint+build exit 0; PATCH verificado em lead de teste e revertido"
+    estimate_days: 5
+
+  - id: T-004
+    phase: 1
+    priority: P1
+    title: "Migração 010: staff_users, payments, subscriptions"
+    owner: hermes
+    state: todo
+    depends_on: [T-003]
+    acceptance: "tabelas criadas e verificadas por query REST"
+    outcome: "registo de receita e permissões"
+
+  - id: T-005
+    phase: 1
+    priority: P0
+    title: "3 páginas de oferta com preço (/servicos/*)"
+    owner: hermes
+    state: done
+    depends_on: []
+    acceptance: "3 páginas publicadas com preço em Kz, CTA para /diagnostic e link no menu"
+    outcome: "implementado na branch docs/transformation-phase-0 (build SSG ok, 4 rotas 200 em smoke test); deploy em produção fica para o merge em master (Vercel)"
+    evidence: "commit 1b8e960; apps/web/lib/offers.ts + pages/servicos/*; sitemap com 15 URLs"
+
+  - id: T-006
+    phase: 1
+    priority: P1
+    title: "Calibrar scoring do diagnóstico"
+    owner: hermes
+    state: todo
+    depends_on: []
+    acceptance: "distribuição dos diagnósticos históricos deixa de ter 100% >= 60"
+    outcome: "classificação com poder de discriminação"
+
+  - id: T-007
+    phase: 1
+    priority: P1
+    title: "Analytics web + Search Console"
+    owner: hermes
+    state: todo
+    depends_on: []
+    acceptance: "dados de tráfego e conversão disponíveis; verificação de propriedade"
+    outcome: "decisões com dados"
+
+  - id: T-008
+    phase: 1
+    priority: P1
+    title: "CI GitHub Actions (typecheck, tests, build)"
+    owner: hermes
+    state: blocked
+    depends_on: []
+    blocked_by: "token gh inválido (401)"
+    acceptance: "PR falha se testes falharem"
+    outcome: "qualidade automática"
+
+  - id: T-010
+    phase: 2
+    priority: P0
+    title: "Corrigir causas de erro do Postiz (DNS interno media, Invalid file FB)"
+    owner: hermes
+    state: todo
+    depends_on: []
+    acceptance: "0 novos posts em ERROR em 7 dias"
+    outcome: "distribuição fiável"
+
+  - id: T-011
+    phase: 2
+    priority: P1
+    title: "Backup diário da base Postiz (pg_dump, retenção 7 dias)"
+    owner: hermes
+    state: todo
+    depends_on: []
+    acceptance: "dump diário verificável"
+    outcome: "recuperável de falha"
+
+  - id: T-012
+    phase: 2
+    priority: P1
+    title: "Revisão do calendário de conteúdo (confirmar 3 datas; apagar sonda 2027)"
+    owner: founder
+    state: todo
+    depends_on: []
+    acceptance: "9 posts em fila; 0 duplicados; sonda apagada"
+    outcome: "calendário limpo"
+
+  - id: T-013
+    phase: 2
+    priority: P1
+    title: "Publicar vídeos 30s/90s e preparar campanha paga"
+    owner: founder
+    state: todo
+    depends_on: [T-005]
+    acceptance: "vídeos publicados; campanha só com oferta pública"
+    outcome: "alcance"
+
+  - id: T-014
+    phase: 2
+    priority: P1
+    title: "Alerta em falha do watchdog Postiz"
+    owner: hermes
+    state: todo
+    depends_on: []
+    acceptance: "alerta recebido em teste"
+    outcome: "falha deixa de ser silenciosa"
+
+  - id: T-015
+    phase: 2
+    priority: P2
+    title: "Decidir Postiz em VPS"
+    owner: founder
+    state: todo
+    depends_on: []
+    acceptance: "decisão registada"
+    outcome: "uptime"
+
+  - id: T-020
+    phase: 3
+    priority: P1
+    title: "Página /labs com 3 projectos reais"
+    owner: hermes
+    state: todo
+    depends_on: []
+    acceptance: "página publicada com estados e links funcionais"
+    outcome: "autoridade e SEO"
+
+  - id: T-021
+    phase: 3
+    priority: P2
+    title: "Sincronização GitHub do Labs"
+    owner: hermes
+    state: blocked
+    depends_on: [T-020]
+    blocked_by: "token gh inválido (401)"
+    acceptance: "ficha actualiza a partir de releases"
+    outcome: "Labs vivo"
+
+  - id: T-022
+    phase: 3
+    priority: P1
+    title: "Calculadora de Lote/Risco Forex"
+    owner: hermes
+    state: todo
+    depends_on: []
+    acceptance: "ferramenta publicada com evento de uso"
+    outcome: "SEO + leads Academy"
+
+  - id: T-023
+    phase: 3
+    priority: P2
+    title: "Diagnóstico de Website (v1)"
+    owner: hermes
+    state: todo
+    depends_on: []
+    acceptance: "publicado com relatório de 5 verificações"
+    outcome: "captação PME"
+
+  - id: T-024
+    phase: 3
+    priority: P2
+    title: "Mover vídeos para Supabase Storage"
+    owner: hermes
+    state: todo
+    depends_on: []
+    acceptance: "vídeos servidos por URL; 366 MB libertados do disco local"
+    outcome: "disco e backup"
+
+  - id: T-030
+    phase: 4
+    priority: P1
+    title: "Escolher e testar gateway de pagamento angolano"
+    owner: hermes
+    state: todo
+    depends_on: [T-005]
+    acceptance: "pagamento de teste em sandbox confirmado"
+    outcome: "checkout possível"
+
+  - id: T-031
+    phase: 4
+    priority: P1
+    title: "Checkout Academy + estado de pagamento no lead"
+    owner: hermes
+    state: todo
+    depends_on: [T-030]
+    acceptance: "1 inscrição paga de ponta a ponta"
+    outcome: "receita de formação"
+
+  - id: T-032
+    phase: 4
+    priority: P1
+    title: "Turma piloto (1 curso, 10 alunos)"
+    owner: founder
+    state: todo
+    depends_on: [T-031]
+    acceptance: "10 inscrições pagas"
+    outcome: "validação de preço e entrega"
+
+  - id: T-033
+    phase: 4
+    priority: P2
+    title: "Decisão: plataforma de aprendizagem própria"
+    owner: founder
+    state: todo
+    depends_on: [T-032]
+    acceptance: ">=30 alunos em 3 meses -> construir; senão manter manual"
+    outcome: "decisão com dados"
+
+  - id: T-040
+    phase: 5
+    priority: P1
+    title: "CBOS MVP: migrações agent_tasks/agent_runs/ai_usage + worker + fila"
+    owner: hermes
+    state: todo
+    depends_on: [T-003]
+    acceptance: "tarefa criada por API executada e registada em agent_runs"
+    outcome: "base do sistema operativo"
+
+  - id: T-041
+    phase: 5
+    priority: P1
+    title: "Rotina A1 — relatório diário de pipeline"
+    owner: hermes
+    state: todo
+    depends_on: [T-040]
+    acceptance: "7 dias seguidos sem falha"
+    outcome: "gestão automática"
+
+  - id: T-042
+    phase: 5
+    priority: P1
+    title: "Rotina A2 — monitor de infraestrutura"
+    owner: hermes
+    state: todo
+    depends_on: [T-040]
+    acceptance: "alerta real recebido"
+    outcome: "deteção precoce de falhas"
+
+  - id: T-043
+    phase: 5
+    priority: P2
+    title: "Rotina A3 — triagem automática de leads"
+    owner: hermes
+    state: todo
+    depends_on: [T-041]
+    acceptance: "1 lead com próximo passo proposto automaticamente"
+    outcome: "velocidade de resposta"
+
+  - id: T-044
+    phase: 5
+    priority: P2
+    title: "Página /saude + alertas"
+    owner: hermes
+    state: todo
+    depends_on: [T-042]
+    acceptance: "dashboard acessível com última execução de cada rotina"
+    outcome: "observabilidade"
+
+  - id: T-045
+    phase: 5
+    priority: P2
+    title: "Rotina A4 — drafts de conteúdo semanal"
+    owner: hermes
+    state: todo
+    depends_on: [T-040]
+    acceptance: "1 draft aprovado e publicado"
+    outcome: "distribuição contínua"
+
+  - id: T-050
+    phase: 6
+    priority: P2
+    title: "Mover Postiz/worker para VPS"
+    owner: founder
+    state: todo
+    depends_on: [T-015]
+    acceptance: "uptime >= 99% num mês"
+    outcome: "independência do portátil"
+
+  - id: T-051
+    phase: 6
+    priority: P2
+    title: "Tecto de custos de IA + alertas"
+    owner: hermes
+    state: todo
+    depends_on: []
+    acceptance: "0 surpresas na factura durante 30 dias"
+    outcome: "controlo financeiro"
+
+  - id: T-052
+    phase: 6
+    priority: P3
+    title: "Limpeza do repositório (pastas fantasma, tabelas vazias)"
+    owner: hermes
+    state: todo
+    depends_on: []
+    acceptance: "sem resíduos em apps/ e packages/"
+    outcome: "clareza"
+
+  - id: T-053
+    phase: 6
+    priority: P3
+    title: "SEO contínuo: artigos e casos verificáveis"
+    owner: hermes
+    state: todo
+    depends_on: [T-007]
+    acceptance: "5 páginas indexadas com impressões"
+    outcome: "tráfego orgânico"
+
+  - id: T-054
+    phase: 6
+    priority: P3
+    title: "Revisão trimestral do modelo de negócio"
+    owner: founder
+    state: todo
+    depends_on: []
+    acceptance: "documento actualizado com dados do trimestre"
+    outcome: "estratégia viva"
+
+# Objectivos por janela
+milestones:
+  - id: M30
+    window: "30 dias"
+    success: "1 cliente pago + console de CRM em uso diário"
+  - id: M60
+    window: "60 dias"
+    success: "MRR >= 90.000 Kz; Labs e 1 ferramenta online"
+  - id: M90
+    window: "90 dias"
+    success: ">= 3 vendas acumuladas; >= 25 alunos Academy; rotina diária automática"
+
+# Bloqueios activos
+blockers:
+  - id: B1
+    what: "Token gh inválido (401)"
+    blocks: [T-008, T-021]
+    unblock: "gh auth login ou novo PAT com repo scope"
+  - id: B2
+    what: "Sem acesso SQL directo ao Supabase (só REST)"
+    blocks: ["aplicar migrações 010+"]
+    unblock: "connection string Postgres ou usar SQL Editor do Supabase"
+  - id: B3
+    what: "Sem acesso aos dashboards de custos"
+    blocks: ["preencher custos confirmados"]
+    unblock: "10 min do fundador em Vercel/Render/Supabase/Resend/Google AI"
+  - id: B4
+    what: "Gateway de pagamento angolano não contratado"
+    blocks: [T-030, T-031]
+    unblock: "escolher entre BitPay, Dizanpay, G-Pay Go"

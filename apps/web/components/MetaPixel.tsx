@@ -14,9 +14,26 @@ const VIEW_CONTENT_ROUTES: Record<
   '/projects': { content_name: 'Projetos e Cases', content_category: 'case-studies' },
 };
 
+/**
+ * Section-level routes: any path under the prefix is commercial content.
+ * Used for the dynamic offer pages (`/servicos/[slug]`) whose pathname varies.
+ */
+const VIEW_CONTENT_PREFIXES: { prefix: string; content: { content_name: string; content_category: string } }[] = [
+  { prefix: '/servicos', content: { content_name: 'Serviços — Ofertas', content_category: 'offers' } },
+];
+
+function resolveViewContent(pathname: string) {
+  const exact = VIEW_CONTENT_ROUTES[pathname];
+  if (exact) return exact;
+  const match = VIEW_CONTENT_PREFIXES.find(
+    (entry) => pathname === entry.prefix || pathname.startsWith(`${entry.prefix}/`)
+  );
+  return match?.content;
+}
+
 function fireForPath(pathname: string): void {
   trackMetaEvent(MetaEvent.PageView);
-  const content = VIEW_CONTENT_ROUTES[pathname];
+  const content = resolveViewContent(pathname);
   if (content) trackMetaEvent(MetaEvent.ViewContent, content);
 }
 

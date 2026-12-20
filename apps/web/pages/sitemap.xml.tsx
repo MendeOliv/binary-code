@@ -1,5 +1,6 @@
 import type { GetServerSideProps } from 'next';
 import { developers } from '../lib/developers';
+import { OFFERS } from '../lib/offers';
 import { SITE_URL } from '../lib/site';
 
 /**
@@ -15,6 +16,7 @@ import { SITE_URL } from '../lib/site';
  */
 const PUBLIC_PAGES = [
   '/',
+  '/servicos',
   '/solutions',
   '/projects',
   '/developers',
@@ -34,7 +36,11 @@ function escapeXml(value: string): string {
 }
 
 export function buildSitemap(): string {
-  const paths = [...PUBLIC_PAGES, ...developers.map((dev) => `/developers/${dev.slug}`)];
+  const paths = [
+    ...PUBLIC_PAGES,
+    ...OFFERS.map((offer) => `/servicos/${offer.slug}`),
+    ...developers.map((dev) => `/developers/${dev.slug}`),
+  ];
 
   const entries = paths
     .map((path) => {

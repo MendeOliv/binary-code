@@ -6,6 +6,7 @@ import ThemeToggle from './ThemeToggle';
 
 const NAV_LINKS = [
   { label: 'Início', href: '/' },
+  { label: 'Serviços', href: '/servicos' },
   { label: 'Soluções', href: '/solutions' },
   { label: 'Projetos', href: '/projects' },
   { label: 'Developers', href: '/developers' },
@@ -50,22 +51,22 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Kernel status — desktop wide only */}
-        <div className="hidden xl:flex items-center gap-space-sm px-space-sm py-space-xs rounded bg-surface-container-low">
+        {/* Kernel status — very wide screens only (the 7-link nav needs the room) */}
+        <div className="hidden 2xl:flex items-center gap-space-sm px-space-sm py-space-xs rounded bg-surface-container-low">
           <span className="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse" aria-hidden="true" />
           <span className="font-label-telemetry text-label-telemetry text-on-surface-variant tracking-wider uppercase">
             KERNEL: OPERATIONAL // SYSTEM: READY
           </span>
         </div>
 
-        {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-space-lg" aria-label="Navegação principal">
+        {/* Desktop nav — from xl up; below that the menu button takes over */}
+        <nav className="hidden xl:flex items-center gap-space-md" aria-label="Navegação principal">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               aria-current={isActive(link.href) ? 'page' : undefined}
-              className={`font-body-sm text-body-sm transition-colors ${
+              className={`font-body-sm text-body-sm whitespace-nowrap transition-colors ${
                 isActive(link.href)
                   ? 'text-primary font-bold'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -79,13 +80,13 @@ export default function Navbar() {
         {/* CTA + mobile toggle */}
         <div className="flex items-center gap-space-md">
           <ThemeToggle />
-          <Link href="/diagnostic" className="btn-primary hidden md:inline-flex">
+          <Link href="/diagnostic" className="btn-primary hidden md:inline-flex whitespace-nowrap">
             [INICIAR DIAGNÓSTICO →]
           </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="lg:hidden inline-flex items-center justify-center h-10 w-10 text-on-surface-variant hover:text-on-surface transition-colors"
+            className="xl:hidden inline-flex items-center justify-center h-10 w-10 text-on-surface-variant hover:text-on-surface transition-colors"
             aria-label={open ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={open}
           >
@@ -100,7 +101,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="lg:hidden border-t border-border-subtle bg-surface">
+        <div className="xl:hidden border-t border-border-subtle bg-surface">
           <nav className="px-gutter-mobile py-4 flex flex-col gap-1" aria-label="Navegação móvel">
             {NAV_LINKS.map((link) => (
               <Link

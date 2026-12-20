@@ -38,3 +38,11 @@ packages/shared/src/*.js.map
 .vscode/
 .idea/
 .env.backup
+
+# Local media / video delivery packs (hundreds of MB — kept out of git; see docs/transformation)
+/CB_Academy_Campanha_Entrega/
+/codigo-binario-academy/
+/codigo-binario-academy-30s/
+/Código Binário Academy PDFs/
+/Codigo binario Logos finalizadas/
+/Codigo binario Pages 2.1/

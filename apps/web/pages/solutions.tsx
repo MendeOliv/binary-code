@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import SeoHead from '../components/SeoHead';
 import { graph, serviceList, webPage } from '../lib/structured-data';
+import { OFFERS, formatKzRange } from '../lib/offers';
 
 interface Enclave {
   id: string;
@@ -360,6 +361,40 @@ export default function SolutionsPage() {
                 mensurável para a operação.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+      {/* Offers with published prices */}
+      <section className="w-full px-gutter-mobile md:px-margin pb-space-xl" aria-labelledby="ofertas-preco">
+        <div className="max-w-7xl mx-auto bg-surface-container-low rounded-xl p-space-lg md:p-space-xl border border-border-subtle shadow-card flex flex-col gap-space-lg">
+          <div className="flex flex-col gap-space-xs">
+            <span className="tech-label">// OFERTAS COM PREÇO PUBLICADO</span>
+            <h2 id="ofertas-preco" className="font-headline-md text-headline-md text-text-primary">
+              Do diagnóstico à entrega, com preço em Kwanza.
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+            {OFFERS.map((offer) => (
+              <Link
+                key={offer.slug}
+                href={`/servicos/${offer.slug}`}
+                className="bg-surface-container p-space-md rounded-lg flex flex-col gap-1 hover:bg-surface-container-high transition-colors"
+              >
+                <span className="font-label-telemetry text-label-telemetry text-text-tertiary uppercase">
+                  {offer.code}
+                </span>
+                <span className="font-headline-sm text-headline-sm text-text-primary">{offer.name}</span>
+                <span className="font-body-sm text-body-sm text-text-secondary">{offer.summary}</span>
+                <span className="font-label-counter text-label-counter text-primary pt-space-xs">
+                  {formatKzRange(offer.priceFrom, offer.priceTo)}
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div>
+            <Link href="/servicos" className="btn-primary">
+              [VER TODAS AS OFERTAS →]
+            </Link>
           </div>
         </div>
       </section>
