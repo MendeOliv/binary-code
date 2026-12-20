@@ -10,6 +10,7 @@
       "lint": "tsc --noEmit",
       "typecheck": "tsc --noEmit",
       "test": "tsx --test \"tests/*.test.ts\"",
+      "crm:report": "tsx src/scripts/crm-report.ts",
             "test:watch": "tsx --test --watch \"tests/*.test.ts\""
     },
   "type": "module",
