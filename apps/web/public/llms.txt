@@ -20,6 +20,7 @@ sistema de IA. Todas as ligações usam o domínio oficial.
 ## Páginas principais
 
 - [Início](https://codigobinario.it.ao/): o que é a Código Binário, problemas que resolve, pilares de engenharia, metodologia de entrega em 6 etapas e equipa.
+- [Serviços](https://codigobinario.it.ao/servicos): as três ofertas comerciais com preço publicado em Kwanza (Business Digital Setup, Business Automation, AI Business Assistant).
 - [Soluções](https://codigobinario.it.ao/solutions): as seis áreas de engenharia, com problema, entrega e quando aplicar cada uma.
 - [Projetos](https://codigobinario.it.ao/projects): sistemas construídos, descritos como problema, solução, stack e escopo (sem métricas inventadas).
 - [Developers](https://codigobinario.it.ao/developers): corpo de engenharia, competências e stacks.
@@ -28,6 +29,14 @@ sistema de IA. Todas as ligações usam o domínio oficial.
 - [Termos de Uso](https://codigobinario.it.ao/termos): condições de utilização do website e do Binary Diagnostic.
 
 ## Serviços
+
+### Ofertas com preço publicado (Kwanza)
+
+- [Business Digital Setup](https://codigobinario.it.ao/servicos/setup-digital): website profissional (5–7 páginas), domínio, email profissional, ficha no Google e formulário ligado ao CRM. 450.000–900.000 Kz, 2 a 4 semanas.
+- [Business Automation](https://codigobinario.it.ao/servicos/automacao): 1 a 3 fluxos de trabalho automatizados em produção (pedidos, propostas, cobranças), com monitorização e alertas. 1.200.000–3.000.000 Kz, 2 a 5 semanas.
+- [AI Business Assistant](https://codigobinario.it.ao/servicos/assistente-ia): assistente de IA treinado nos documentos da empresa, a responder em WhatsApp e/ou no site, com passagem para humano. 2.500.000–6.000.000 Kz, 4 a 8 semanas.
+
+### Áreas de engenharia
 
 - **AI Engineering**: arquiteturas RAG, agentes e assistentes ligados a dados proprietários; orquestração de LLMs onde cria vantagem mensurável.
 - **Software Engineering**: aplicações web, APIs, backend e bases de dados para lógica de negócio especializada e cargas concorrentes.

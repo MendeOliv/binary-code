@@ -7,7 +7,9 @@
  * `@id` instead of re-declaring them.
  *
  * Only facts that are verifiable on the site are emitted here — no address,
- * phone number, ratings, awards, certifications, prices or client counts.
+ * phone number, ratings, awards, certifications or client counts. Prices are
+ * emitted only on the offer pages, which publish the same ranges to visitors
+ * (`serviceOffer`).
  */
 import { OFFICIAL_SITE_URL, canonicalUrl } from './site';
 
@@ -98,4 +100,52 @@ export function serviceList(
 /** Wraps nodes into a single `@graph` document for one <script> tag. */
 export function graph(...nodes: Record<string, unknown>[]) {
   return { '@context': 'https://schema.org', '@graph': nodes };
+}
+
+/**
+ * Single Service node with a published price range (AggregateOffer).
+ *
+ * Only use this where the page actually shows the price to the visitor — the
+ * offer pages in `/servicos/*` do. `priceCurrency` is AOA (Kwanza).
+ */
+export function serviceOffer(input: {
+  path: string;
+  name: string;
+  description: string;
+  priceFrom: number;
+  priceTo: number;
+}) {
+  const url = canonicalUrl(input.path);
+  return {
+    '@type': 'Service',
+    '@id': `${url}#offer`,
+    name: input.name,
+    description: input.description,
+    serviceType: input.name,
+    provider: organizationRef,
+    areaServed: { '@type': 'Country', name: 'Angola' },
+    url,
+    offers: {
+      '@type': 'AggregateOffer',
+      priceCurrency: 'AOA',
+      lowPrice: input.priceFrom,
+      highPrice: input.priceTo,
+      offerCount: 1,
+      availability: 'https://schema.org/InStock',
+      url,
+    },
+  };
+}
+
+/** FAQPage node — only where the same questions and answers are visible on the page. */
+export function faqPage(path: string, items: { question: string; answer: string }[]) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${canonicalUrl(path)}#faq`,
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
 }

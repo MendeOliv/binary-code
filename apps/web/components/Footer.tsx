@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { MetaEvent, trackMetaEvent } from '../lib/meta-pixel';
+import { OFFERS } from '../lib/offers';
 
 const NAV = [
   { label: 'Início', href: '/' },
+  { label: 'Serviços', href: '/servicos' },
   { label: 'Soluções', href: '/solutions' },
   { label: 'Projetos', href: '/projects' },
   { label: 'Developers', href: '/developers' },
@@ -66,6 +68,20 @@ export default function Footer() {
                   className="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
                 >
                   {item.label}
+                </Link>
+              ))}
+            </nav>
+            <span className="font-label-telemetry text-label-telemetry uppercase text-text-secondary pt-space-sm">
+              // OFERTAS
+            </span>
+            <nav className="flex flex-col gap-space-xs" aria-label="Ofertas">
+              {OFFERS.map((offer) => (
+                <Link
+                  key={offer.slug}
+                  href={`/servicos/${offer.slug}`}
+                  className="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                >
+                  {offer.name}
                 </Link>
               ))}
             </nav>
