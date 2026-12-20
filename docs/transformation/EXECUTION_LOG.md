@@ -116,4 +116,31 @@ Nada foi apagado. Nenhum ficheiro de produção foi alterado. Nenhuma migração
 
 1. Fundador: D1 — ligar ao "Guilherme — Hexágono Limpezas" (1 min) e dizer se é cliente real.
 2. Fundador: B3 — copiar os valores de custo dos 5 dashboards para `COST_AND_INFRASTRUCTURE.md §2`.
-3. Hermes (próxima sessão): T-005 — 3 páginas de oferta com preço; depois T-003 (console).
+3. Hermes (próxima sessão): T-003 — console de CRM (T-005 concluído na sessão 2, ver abaixo).
+
+---
+
+## 8. Sessão 2 — Fase 1 / T-005: páginas de oferta com preço (mesmo dia, 18:50–19:20 UTC)
+
+**Objectivo:** publicar as 3 ofertas definidas em `REVENUE_STRATEGY.md` com preço em Kwanza.
+
+**Ficheiros novos:**
+- `apps/web/lib/offers.ts` — modelo das 3 ofertas (âmbito, entregáveis, processo, preços AOA, FAQ, SEO) + `formatKz`/`formatKzRange` determinísticos
+- `apps/web/pages/servicos/index.tsx` — `/servicos`
+- `apps/web/pages/servicos/[slug].tsx` — `/servicos/setup-digital`, `/servicos/automacao`, `/servicos/assistente-ia` (SSG)
+
+**Alterados:** `lib/structured-data.ts` (`serviceOffer` com `AggregateOffer` AOA + `faqPage`), `pages/sitemap.xml.tsx` (+4 URLs), `components/Navbar.tsx` (link Serviços; 7 links passam a aparecer a partir de `xl`; badge Kernel só em `2xl`), `components/Footer.tsx` (link + bloco // OFERTAS), `components/MetaPixel.tsx` (`ViewContent` por prefixo `/servicos`), `pages/solutions.tsx` (faixa com as 3 ofertas), `public/llms.txt` (índice com preços).
+
+**Preços publicados (Kz):** Setup 450.000–900.000 + 45.000–90.000/mês · Automação 1.200.000–3.000.000 + 150.000–450.000/mês · Assistente IA 2.500.000–6.000.000 + 250.000–700.000/mês.
+
+**Verificações executadas:**
+| Verificação | Resultado |
+|---|---|
+| `npx tsc --noEmit` (apps/web) | exit 0 |
+| `npx next lint` | sem avisos nem erros |
+| `npx next build` | exit 0 · `/servicos` ○ estática · `/servicos/[slug]` ● SSG (3 slugs) · 17 páginas geradas |
+| smoke test (`next start :3015`) | `/servicos` 200 · 3 slugs 200 · `/sitemap.xml` 200 (15 `<loc>`) |
+| JSON-LD do `/servicos/setup-digital` | 1 bloco: `WebPage`, `BreadcrumbList`, `Service`+`AggregateOffer` (AOA 450000–900000), `FAQPage` (5 perguntas) |
+| canonical | `https://codigobinario.it.ao/servicos/setup-digital` |
+
+**Nota:** nada foi feito deploy. As páginas existem na branch `docs/transformation-phase-0` (commit `1b8e960`); a Vercel só publica depois do merge em `master`.

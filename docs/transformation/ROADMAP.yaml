@@ -88,10 +88,11 @@ tasks:
     priority: P0
     title: "3 páginas de oferta com preço (/servicos/*)"
     owner: hermes
-    state: todo
+    state: done
     depends_on: []
     acceptance: "3 páginas publicadas com preço em Kz, CTA para /diagnostic e link no menu"
-    outcome: "site vende, não só descreve"
+    outcome: "implementado na branch docs/transformation-phase-0 (build SSG ok, 4 rotas 200 em smoke test); deploy em produção fica para o merge em master (Vercel)"
+    evidence: "commit 1b8e960; apps/web/lib/offers.ts + pages/servicos/*; sitemap com 15 URLs"
 
   - id: T-006
     phase: 1
